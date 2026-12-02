@@ -1,0 +1,52 @@
+name: Deploy outfit cards
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the verified card version
+        uses: actions/checkout@v4
+        with:
+          repository: Caterrr/spl3-xiaoyu-resources-pack
+          ref: 612f68d8bba08bfbcd375d2699916881d624fff0
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/
+            !/src/model-assemblies/
+            !/src/character-assemblies/
+            /scripts/
+            /tests/look-sharing.test.mjs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/look-sharing.test.mjs
+      - run: node scripts/build.mjs
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish
+        id: deployment
+        uses: actions/deploy-pages@v4
