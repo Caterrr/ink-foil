@@ -19,7 +19,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Caterrr/spl3-xiaoyu-resources-pack
-          ref: 612f68d8bba08bfbcd375d2699916881d624fff0
+          ref: 0b61f0948d811d40e800422bfc82f4e355dea8de
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
