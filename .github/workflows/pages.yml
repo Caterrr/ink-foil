@@ -19,7 +19,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Caterrr/spl3-xiaoyu-resources-pack
-          ref: 1208b5551baec2a92e826ca7f86ef9a55c6afc8e
+          ref: 0fe71855debc71d208b585f7f0ceeb097d542a66
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
@@ -29,11 +29,12 @@ jobs:
             /scripts/
             /tests/look-sharing.test.mjs
             /tests/look-codes.test.mjs
+            /tests/look-library.test.mjs
             /share-codes/
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/look-sharing.test.mjs tests/look-codes.test.mjs
+      - run: node --test tests/look-sharing.test.mjs tests/look-codes.test.mjs tests/look-library.test.mjs
       - run: node scripts/build.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
